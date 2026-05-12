@@ -1,14 +1,15 @@
 import numpy as np
+import hnswlib
 from data.documents import DOCUMENTS
 
 
-def retrieve_top_k(index, query_vector: np.ndarray, k: int = 10) -> list[tuple[int, float, str]]:
-    distances, indices = index.search(query_vector, k)
+def retrieve_top_k(index: hnswlib.Index, query_vector: np.ndarray, k: int = 10) -> list[tuple[int, float, str]]:
+    labels, distances = index.knn_query(query_vector, k=k)
 
     results = []
-    for dist, idx in zip(distances[0], indices[0]):
-        if idx != -1:
-            results.append((idx, float(dist), DOCUMENTS[idx]))
+    for idx, dist in zip(labels[0], distances[0]):
+        similarity = 1.0 - float(dist)
+        results.append((int(idx), similarity, DOCUMENTS[int(idx)]))
 
     return results
 

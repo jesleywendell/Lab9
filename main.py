@@ -16,7 +16,7 @@ def run_pipeline(query: str):
         index = load_index()
         print(f"Loaded existing index from '{INDEX_PATH}'.")
     else:
-        index, _ = build_index(DOCUMENTS)
+        index = build_index(DOCUMENTS)
 
     print("\n[Step 2] Generating hypothetical document via HyDE...")
     hypothetical_doc = generate_hypothetical_document(query)

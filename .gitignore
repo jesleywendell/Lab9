@@ -3,6 +3,7 @@ __pycache__/
 *.pyo
 .env
 *.faiss
+*.bin
 .DS_Store
 
 *.pdf
